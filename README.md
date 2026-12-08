@@ -1,6 +1,21 @@
 # Unraid AppOps Gateway
 
-A self-hosted operations dashboard that brings application discovery, connector health, policy-controlled actions and an auditable activity history together. Designed for operators managing Unraid and Portainer installations.
+**One dashboard for service inventory, health, and governed operations on Unraid and Portainer.**
+
+Review newly discovered applications, see which services need attention, and decide which apps to manage. The gateway applies action policies and records outcomes in the activity history.
+
+[Set up an instance](#local-evaluation) · [First operator workflow](#first-operator-workflow)
+
+![AppOps system overview with application health, cache usage, and system load](public/screenshots/system-overview.png)
+
+*The v1.8.0 interface is shown with fictional applications and metrics from an isolated browser preview. The source snapshot has its own revision recorded in the export manifest.*
+
+<details>
+<summary>See the application inventory</summary>
+
+![AppOps application inventory with filters, connector health, and risk levels](public/screenshots/application-inventory.png)
+
+</details>
 
 ## Capabilities
 
