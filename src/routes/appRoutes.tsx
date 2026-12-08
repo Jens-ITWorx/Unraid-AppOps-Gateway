@@ -1,0 +1,80 @@
+import { lazy } from "react";
+
+const Overview = lazy(() => import("../pages/Overview"));
+const CommandCenter = lazy(() => import("../pages/CommandCenter"));
+const Apps = lazy(() => import("../pages/Apps"));
+const AppDetail = lazy(() => import("../pages/AppDetail"));
+const Containers = lazy(() => import("../pages/Containers"));
+const Stacks = lazy(() => import("../pages/Stacks"));
+const Deployments = lazy(() => import("../pages/Deployments"));
+const RunnerFleet = lazy(() => import("../pages/RunnerFleet"));
+const Network = lazy(() => import("../pages/Network"));
+const Unraid = lazy(() => import("../pages/Unraid"));
+const VirtualMachines = lazy(() => import("../pages/VirtualMachines"));
+const Incidents = lazy(() => import("../pages/Incidents"));
+const Playbooks = lazy(() => import("../pages/Playbooks"));
+const Voice = lazy(() => import("../pages/Voice"));
+const Approvals = lazy(() => import("../pages/Approvals"));
+const Audit = lazy(() => import("../pages/Audit"));
+const Policies = lazy(() => import("../pages/Policies"));
+const Connectors = lazy(() => import("../pages/Connectors"));
+const Secrets = lazy(() => import("../pages/Secrets"));
+const Settings = lazy(() => import("../pages/Settings"));
+const Jobs = lazy(() => import("../pages/Jobs"));
+const OperationsMap = lazy(() => import("../pages/OperationsMap"));
+const MediaPipeline = lazy(() => import("../pages/MediaPipeline"));
+const Storage = lazy(() => import("../pages/Storage"));
+const Safety = lazy(() => import("../pages/Safety"));
+const Notifications = lazy(() => import("../pages/Notifications"));
+const AiSecurityReviewer = lazy(() => import("../pages/AiSecurityReviewer"));
+const AiRemediationPlanner = lazy(() => import("../pages/AiRemediationPlanner"));
+const AIDashboard = lazy(() => import("../pages/ai/AIDashboard"));
+const AIRecommendations = lazy(() => import("../pages/ai/AIRecommendations"));
+const AIChat = lazy(() => import("../pages/ai/AIChat"));
+const AITools = lazy(() => import("../pages/ai/AITools"));
+const Inventory = lazy(() => import("../pages/Inventory"));
+const Integrations = lazy(() => import("../pages/Integrations"));
+const Setup = lazy(() => import("../pages/Setup"));
+const NotFound = lazy(() => import("../pages/NotFound"));
+
+export const appRoutes = [
+  { path: "/", Component: Overview },
+  { path: "/command-center", Component: CommandCenter },
+  { path: "/apps", Component: Apps },
+  { path: "/apps/:appId", Component: AppDetail },
+  { path: "/inventory", Component: Inventory },
+  { path: "/inventory/discovery", Component: Inventory },
+  { path: "/inventory/mapping", Component: Inventory },
+  { path: "/inventory/drift", Component: Inventory },
+  { path: "/setup", Component: Setup },
+  { path: "/containers", Component: Containers },
+  { path: "/stacks", Component: Stacks },
+  { path: "/deployments", Component: Deployments },
+  { path: "/runner-fleet", Component: RunnerFleet },
+  { path: "/network", Component: Network },
+  { path: "/unraid", Component: Unraid },
+  { path: "/vms", Component: VirtualMachines },
+  { path: "/incidents", Component: Incidents },
+  { path: "/playbooks", Component: Playbooks },
+  { path: "/voice", Component: Voice },
+  { path: "/approvals", Component: Approvals },
+  { path: "/audit", Component: Audit },
+  { path: "/policies", Component: Policies },
+  { path: "/connectors", Component: Connectors },
+  { path: "/secrets", Component: Secrets },
+  { path: "/settings", Component: Settings },
+  { path: "/jobs", Component: Jobs },
+  { path: "/operations-map", Component: OperationsMap },
+  { path: "/media-pipeline", Component: MediaPipeline },
+  { path: "/storage", Component: Storage },
+  { path: "/safety", Component: Safety },
+  { path: "/notifications", Component: Notifications },
+  { path: "/ai", Component: AIDashboard },
+  { path: "/ai/recommendations", Component: AIRecommendations },
+  { path: "/ai/chat", Component: AIChat },
+  { path: "/ai/tools", Component: AITools },
+  { path: "/integrations", Component: Integrations },
+  { path: "/ai/security-reviewer", Component: AiSecurityReviewer },
+  { path: "/ai/remediation-planner", Component: AiRemediationPlanner },
+  { path: "*", Component: NotFound },
+] as const;

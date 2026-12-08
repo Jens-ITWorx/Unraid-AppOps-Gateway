@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Unraid AppOps Gateway">
+  <defs>
+    <linearGradient id="shield" x1="10" x2="54" y1="6" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#14b8a6"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#020617"/>
+  <path d="M32 8 50 15v13c0 13.5-7.3 23.2-18 28-10.7-4.8-18-14.5-18-28V15l18-7Z" fill="url(#shield)"/>
+  <path d="M24 32h16M32 24v16" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
+  <path d="M22 20h20" stroke="#bfdbfe" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+</svg>

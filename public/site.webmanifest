@@ -1,0 +1,21 @@
+{
+  "name": "Unraid AppOps Gateway",
+  "short_name": "AppOps",
+  "description": "Local-first operations gateway for Unraid and connected services.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "icons": [
+    {
+      "src": "/appops-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/appops-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

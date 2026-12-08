@@ -1,0 +1,52 @@
+{
+  "artifactName": "hub-release-security-bases-3237e4d8aec312d63d13b4e80664422a7520b5f9",
+  "candidateEmitted": false,
+  "preparedImages": [
+    {
+      "archiveRef": "gitea.example.com/jens/itworx-mcp-hub/postgres:3237e4d8aec312d63d13b4e80664422a7520b5f9-security-run-23280-attempt-1",
+      "imageId": "sha256:227c8e37851f267cca5853042f86726995acadfbc84fd2d726879b6cce4d98a7",
+      "imageRef": "gitea.example.com/jens/itworx-mcp-hub/postgres:3237e4d8aec312d63d13b4e80664422a7520b5f9-security-run-23280-attempt-1@sha256:4e471418b9cf0805ed3c5cce716fb13ac96aa1fcabb6751fd4386b1db679e176",
+      "parentRef": "gitea.example.com/jens/itworx-mcp-hub/postgres:wp400-gosu-v2-20261002-a94e0b4d2029@sha256:a60d81e06987671ae903757f1b71cdfbbff4d481b42610e4de2b7dcfa32aad73",
+      "runtimeVerified": true,
+      "service": "postgres",
+      "sourceInputs": {
+        "evidence/WP-400/database-image-candidate-20261003/recipes/postgres/verify-gosu-metadata.sh": {
+          "materializedSha256": "0c33ed42751a48bb76908285519cef7a41b7e383b07418f641e799e183245a4b",
+          "sourceSha256": "0c33ed42751a48bb76908285519cef7a41b7e383b07418f641e799e183245a4b"
+        },
+        "infrastructure/images/security-bases/postgres/Dockerfile": {
+          "materializedSha256": "fcd828b854c6aa2c83116a813ef83e7fa5431f9c2035c98871d90720f166adfb",
+          "sourceSha256": "fcd828b854c6aa2c83116a813ef83e7fa5431f9c2035c98871d90720f166adfb"
+        }
+      },
+      "vulnerabilityAndSecretVerified": true
+    },
+    {
+      "archiveRef": "gitea.example.com/jens/itworx-mcp-hub/ingestion-clamd:3237e4d8aec312d63d13b4e80664422a7520b5f9-security-run-23280-attempt-1",
+      "imageId": "sha256:f16f3f6d8a2a0a6c56d32d4e97e173ad8fdff08c88ac40ddc9890ab27cfdda35",
+      "imageRef": "gitea.example.com/jens/itworx-mcp-hub/ingestion-clamd:3237e4d8aec312d63d13b4e80664422a7520b5f9-security-run-23280-attempt-1@sha256:eeca204bb48b30e78cf103bff00a33babb45e7c289747d7469396551803a8d23",
+      "parentRef": "clamav/clamav:1.4.6@sha256:a5f03c12a79dbe9f6d8a527b6bb1ea053fa8dd061d3738a26897f055ee2d9303",
+      "runtimeVerified": true,
+      "service": "ingestion-clamd",
+      "sourceInputs": {
+        "infrastructure/images/security-bases/ingestion-clamd/Dockerfile": {
+          "materializedSha256": "0b806f1077af26b85a059eb2a40eeff27b661ef997d57fc82bb648fc311043d5",
+          "sourceSha256": "0b806f1077af26b85a059eb2a40eeff27b661ef997d57fc82bb648fc311043d5"
+        },
+        "infrastructure/images/security-bases/ingestion-clamd/verify-pcre2.sh": {
+          "materializedSha256": "1ec848d1f52b37d3abfb56e1308383d4d2907810e65bad95368b5ecee60a5514",
+          "sourceSha256": "1ec848d1f52b37d3abfb56e1308383d4d2907810e65bad95368b5ecee60a5514"
+        }
+      },
+      "vulnerabilityAndSecretVerified": true
+    }
+  ],
+  "reportCount": 5,
+  "repository": "jens/itworx_mcp_hub",
+  "revision": "3237e4d8aec312d63d13b4e80664422a7520b5f9",
+  "runAttempt": 1,
+  "runId": 23280,
+  "schema": "itworx.security-base-preparation/v1",
+  "status": "security-bases-prepared",
+  "tree": "8a97fdcd1fed62e48217326a29d18bc9805385ec"
+}

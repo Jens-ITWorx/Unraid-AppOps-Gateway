@@ -1,0 +1,8 @@
+*.sh text eol=lf
+Dockerfile text eol=lf
+docker/Dockerfile text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+ops/gitea-deploy-broker/*.py text eol=lf
+scripts/*.py text eol=lf
+ops/runner-launcher/trusted-systempaths.patch text eol=lf whitespace=-space-before-tab
