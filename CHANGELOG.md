@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+### Changed
+
+- Retired the legacy public-source export (`.gitea/workflows/public-source-sync.yml`,
+  `scripts/export-public-source.py`, `scripts/verify-public-source.py`,
+  `public-source/`). Its target repository is archived; the public edition is
+  now synchronised to GitHub from the protected `publicatie` branch.
+- Repository cleanup: removed leftover AI-assistant files (`AI_RULES.md`,
+  `docs/CODEX_TASKS.md`, `docs/superpowers/`) and ignore local agent
+  workspaces; restricted `pnpm-workspace.yaml` `allowBuilds` to the two packages
+  in the lockfile that need install scripts (`esbuild`, `@swc/core`); fixed the
+  eight backend lint-gate findings (E402/E731) in tests; allowlisted six reviewed
+  gitleaks false positives that blocked the curated public export; restructured
+  the README.
+
 ### Added
 
 - A root-only local `--revalidate-delivery` controller operation can create one

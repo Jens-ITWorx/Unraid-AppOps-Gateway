@@ -195,9 +195,10 @@ def test_verification_cannot_be_weakened(transaction):
     assert code == 23 and old == new and not (state / "registry-backups").exists()
 
 
-def test_new_registration_keeps_existing_behavior(transaction):
-    code, result, _old, _new, calls, _state = transaction(None)
-    assert code == 0 and result[REPOSITORY] == requested() and not calls
+def test_new_registration_is_refused_under_the_registry_lock(transaction):
+    code, result, old, new, calls, state = transaction(None)
+    assert code == 41 and REPOSITORY not in result and not calls
+    assert new == old and not (state / "registry-backups").exists()
 
 
 def test_registration_api_rejects_string_verification_before_portainer_access():

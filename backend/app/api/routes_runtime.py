@@ -48,7 +48,7 @@ def admin_register_single_container_deployment_target(
     request: Request,
     session: Session = Depends(get_session),
 ):
-    """Register one bounded legacy Actions deployment target.
+    """Reconcile one existing bounded legacy Actions deployment target.
 
     This is deliberately not a generic Docker exec or host-file API. AppOps
     derives the exact-source path, Compose filename/project and container name
@@ -73,7 +73,7 @@ def admin_register_single_container_deployment_target(
         target_type='deployment-target',
         risk='high',
         policy_decision='allowed',
-        reason='Operator requested bounded single-container deployment target onboarding.',
+        reason='Operator requested reconciliation of an existing single-container deployment target.',
         result='success' if succeeded else 'failed',
         execution_plan={
             'steps': [

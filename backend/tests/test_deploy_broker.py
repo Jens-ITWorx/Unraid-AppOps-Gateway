@@ -8402,6 +8402,8 @@ def test_appops_deployment_contract_is_pre_registered_and_hmac_bound(status_modu
 
     tampered = {**plan, "image_repository": "other"}
     assert status_module._appops_plan({"jens/repo-a": project}, tampered) is None
+    external = {**project, "externally_managed": True}
+    assert status_module._appops_plan({"jens/repo-a": external}, plan) is None
 
 
 def test_appops_request_is_idempotent_and_runs_only_fixed_deploy(status_module, tmp_path, monkeypatch):
@@ -8440,6 +8442,35 @@ def test_appops_request_is_idempotent_and_runs_only_fixed_deploy(status_module, 
 
     assert json.loads(marker.read_text())["status"] == "deployed"
     assert calls == [["python3", str(status_module.ROOT / "deploy.py"), "deploy", "jens/repo-a", "a" * 40]]
+
+
+@pytest.mark.parametrize("operation", ["apply", "rollback"])
+@pytest.mark.parametrize("prior,expected", [("pending", "failed"), ("running", "outcome_unknown")])
+def test_appops_worker_fences_a_request_after_ownership_transfer(
+    status_module, tmp_path, monkeypatch, operation, prior, expected
+):
+    inbox = tmp_path / "appops-inbox"
+    project = {**_appops_project(), "externally_managed": True}
+    monkeypatch.setattr(status_module, "APPOPS_DEPLOYMENT_INBOX_ROOT", inbox)
+    monkeypatch.setattr(status_module, "_load_projects", lambda: {"jens/repo-a": project})
+    monkeypatch.setattr(status_module.subprocess, "run", lambda *a, **k: pytest.fail("executor was called"))
+    _, request_id = status_module._enqueue_appops_request(
+        repository="jens/repo-a",
+        revision="a" * 40,
+        operation=operation,
+        idempotency_key="appops-repo-a-transfer",
+        plan=_appops_plan("a" * 40),
+    )
+    marker = inbox / f"{request_id}.json"
+    record = json.loads(marker.read_text())
+    record["status"] = prior
+    status_module._write_appops_record(marker, record, replace=True)
+
+    status_module._process_appops_record(marker)
+
+    result = json.loads(marker.read_text())
+    assert result["status"] == expected
+    assert result["reason"] == "project_owns_deployment"
 
 
 @pytest.mark.parametrize("operation", ["apply", "rollback"])

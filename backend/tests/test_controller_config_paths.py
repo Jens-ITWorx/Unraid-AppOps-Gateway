@@ -176,14 +176,13 @@ def test_embedded_registry_writer_uses_protected_aliases_and_preserves_code(
     # validation, locking, backup, atomic replace and readback code executes.
     tree.body = [node for node in tree.body if not (isinstance(node, ast.ImportFrom) and node.module == "pathlib")]
     if matching_aliases:
-        exec(compile(tree, "registry-writer", "exec"), {"Path": fixture_path})
-        assert json.loads(registry.read_text()) == {"jens/example": project}
-        assert registry.stat().st_mode & 0o777 == 0o600
-        backup_files = list(backups.glob("projects.json.appops-backup-*"))
-        assert len(backup_files) == 1
-        assert backup_files[0].read_bytes() == b"{}\n"
-        assert backup_files[0].stat().st_mode & 0o777 == 0o600
-        assert backups.stat().st_mode & 0o777 == 0o700
+        # The protected aliases resolve, but new projects own their deployment:
+        # the writer refuses an unregistered repository before any mutation.
+        with pytest.raises(SystemExit) as error:
+            exec(compile(tree, "registry-writer", "exec"), {"Path": fixture_path})
+        assert error.value.code == 41
+        assert registry.read_text() == "{}\n"
+        assert not list(backups.glob("projects.json.appops-backup-*"))
         assert not list(registry.parent.glob("projects.json.appops-backup-*"))
     else:
         with pytest.raises(SystemExit) as error:
